@@ -1,0 +1,14 @@
+# Это должно быть в самом начале файла!
+set windows-shell := ["powershell.exe", "-NoLogo", "-Command"]
+
+@app-default:
+    just --list
+
+@dev:
+    uv run fastapi dev ./app/main.py
+
+@lint:
+    uv run ruff check --fix
+
+@format:
+    uv run ruff format
